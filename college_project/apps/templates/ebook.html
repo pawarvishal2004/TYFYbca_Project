@@ -14,55 +14,91 @@
 
     <div id="section-ebook">
         <div class="ebook-container">
-            
-            <div class="ebook-header">
-                <h2>📖 E-Books Repository</h2>
-            </div>
-
-            <div class="ebook-search-wrapper">
-                <input type="text" id="ebookSearchInput" 
-                       placeholder="🔍 Search for Textbooks (e.g. Java, Python, SQL)...">
-            </div>
-
-            <!-- Single Table with both thead and tbody -->
-            <div class="ebook-table-wrapper">
-                <table class="ebook-table" id="ebookTable">
-                    <thead>
-                        <tr>
-                            <th>Sr. No.</th>
-                            <th>Textbook Title</th>
-                            <th style="text-align: center;">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr data-label-sr="1">
-                            <td>1</td>
-                            <td>Core Java - Complete Reference (12th Edition)</td>
-                            <td class="action-cell">
-                                <a href="#" download class="btn-download">Download ↓</a>
-                            </td>
-                        </tr>
-                        <tr data-label-sr="2">
-                            <td>2</td>
-                            <td>Python for Data Analysis</td>
-                            <td class="action-cell">
-                                <a href="#" download class="btn-download">Download ↓</a>
-                            </td>
-                        </tr>
-                        <tr data-label-sr="3">
-                            <td>2</td>
-                            <td>Python for Data Analysis</td>
-                            <td class="action-cell">
-                                <a href="#" download class="btn-download">Download ↓</a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <div class="qp-header">
+            <h2 style="color: white;"> E-Books Repository</h2>
         </div>
+            <div class="ebook-table-wrapper">
+    <table class="ebook-table" id="ebookTable">
+        <thead>
+            <tr>
+                <th>Sr. No.</th>
+                <th>Textbook Title</th>
+                <th style="text-align: center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+              {% for book in EBooks %}
+        <tr>
+            <tr class="ebook-row" data-label-sr="{{ forloop.counter }}">
+                <td>{{ forloop.counter }}</td>
+                <td class="book-title">{{book.subject_code}} - {{ book.subject_name }}</td>
+                <td class="action-cell" style="text-align: center;">
+                    {% if book.pdf_file %}
+                        <a href="{{ book.pdf_file.url }}" download class="btn-download">Download ↓</a>
+                    {% else %}
+                        <span style="color: gray; font-size: 12px;">No File</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="text-align: center; color: #888; padding: 20px;">
+                    No e-books available.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+   </div>
     </div>
 
     <script src="{% static 'js/script.js' %}"></script>
     <script src="{% static 'js/ebook.js' %}"></script>
 </body>
 </html>
+
+{% comment %}             
+            <div class="ebook-header">
+                <h2 style="color: white;">📖 E-Books Repository</h2>
+            </div>
+
+            <div class="ebook-search-wrapper">
+                <input type="text" id="ebookSearchInput" 
+                       placeholder=" Search for Textbooks (e.g. Java, Python, SQL)...">
+            </div>
+
+            <!-- Single Table with both thead and tbody -->
+             <div class="ebook-table-wrapper">
+    <table class="ebook-table" id="ebookTable">
+        <thead>
+            <tr>
+                <th>Sr. No.</th>
+                <th>Textbook Title</th>
+                <th style="text-align: center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+             {% for book in EBook %}
+            <tr data-label-sr="{{ forloop.counter }}">
+                <td>{{ forloop.counter }}</td>
+                <td>{{ book.subject_name }}</td>
+                <td class="action-cell" style="text-align: center;">
+                    {% if book.pdf_file %}
+                        <a href="{{ book.pdf_file.url }}" download class="btn-download">Download ↓</a>
+                    {% else %}
+                        <span style="color: gray; font-size: 12px;">No File</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="text-align: center; color: #888; padding: 20px;">
+                    No e-books available in the repository at the moment.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div> {% endcomment %}
+     

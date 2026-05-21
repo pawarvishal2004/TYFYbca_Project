@@ -1,0 +1,157 @@
+/* 1. Desktop Styles (Same) */
+.student-mgm-container {
+    background: white;
+    padding: 15px; /* Mobile friendly padding */
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    width: 100%;
+    box-sizing: border-box; /* Padding width ko bahar nahi nikalne dega */
+}
+
+.table-header-actions {
+    display: flex;
+    flex-direction: column; /* Mobile first stack */
+    gap: 15px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap; /* Inputs ko line todne ki ijazat dega */
+    gap: 10px;
+    width: 100%;
+}
+
+.lms-input-small {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    /* Search box ko screen ke andar rakhne ke liye calc use kiya */
+    width: 100% !important; 
+    box-sizing: border-box;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.student-table th {
+    background-color: #f8f9fa;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid #eee;
+}
+
+.student-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.edit-input {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* ====================== FINAL MOBILE FIX (1024px) ====================== */
+
+@media screen and (max-width: 1024px) {
+    
+    /* 1. Container and Table reset */
+    .student-mgm-container {
+        padding: 10px !important;
+        box-shadow: none;
+    }
+
+    /* Table ko Cards mein convert karna */
+    .student-table, 
+    .student-table thead, 
+    .student-table tbody, 
+    .student-table tr, 
+    .student-table td { 
+display: block !important;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .student-table thead {
+        display: none !important;
+    }
+
+    /* CARD STYLING */
+    .student-table tr {
+        border: 1px solid #e0e0e0;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        overflow: visible !important; /* Dropdown ko dikhne ke liye zaroori */
+        background: #fff;
+    }
+
+    /* CELL STYLING */
+    .student-table td { 
+      display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 12px 15px !important;
+        border-bottom: 1px solid #eee;
+        min-height: 55px;
+    }
+
+ .student-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 12px;
+        color: #666;
+        flex-shrink: 0;
+        margin-right: 10px;
+    }
+    /* Input & Dropdown (Right Side) */
+    .edit-input, select.edit-input {
+        width: 60% !important; /* Right side ki fixed space */
+        max-width: 200px !important;
+        padding: 8px !important;
+        border: 1px solid #ccc !important;
+        border-radius: 5px !important;
+        background-color: #fff !important;
+        font-size: 14px !important;
+        box-sizing: border-box;
+        /* Browser default override */
+        appearance: none !important; 
+        -webkit-appearance: none !important;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 10px center !important;
+        padding-right: 30px !important;
+    }
+
+    .btn-view {
+    padding: 2px 8px;
+    background: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 11px;
+    text-align: center;
+}
+.btn-view:hover { background: #2980b9; }
+
+    /* Buttons Fix */
+    .student-table td[data-label="Documents"],
+    .student-table td[data-label="Actions"] {
+        justify-content: center !important;
+        background: #fcfcfc;
+    }
+
+    .student-table td[data-label="Documents"]::before,
+    .student-table td[data-label="Actions"]::before {
+        display: none;
+    }
+
+    .btn-save, .btn-view-doc {
+        width: 100%;
+        padding: 12px;
+    }
+}

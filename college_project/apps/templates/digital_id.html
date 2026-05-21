@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -10,25 +11,45 @@
     <link rel="stylesheet" href="{% static 'style.css' %}">
     <link rel="stylesheet" href="{% static 'digital_id.css' %}">
 </head>
-<body>
-
+ <body>
 <div id="id-portal" class="lms-content-wrapper">
+  <form method="POST" action="{% url 'digital_id' %}">
+    {% csrf_token %}   
+
+
     
     <!-- Login / Verification Box -->
     <div id="id-login-box" class="id-verification-box">
         <h3>ID Card Verification</h3>
         
-        <input type="text" id="idNumInput" class="lms-input" placeholder="Enter College ID (BCA-101)">
+        <input type="text" name="email" id="idNumInput" class="lms-input" placeholder="Enter register email ">
         
-        <input type="password" id="idPassInput" class="lms-input" placeholder="Enter Security Password">
-        
-        <button onclick="verifyAndShowID()" class="btn-lms-login btn-verify">
+        <input type="password" name="password" id="idPassInput" class="lms-input" placeholder="Enter Security Password">
+         {% comment %} onclick="verifyAndShowID()" {% endcomment %}
+        <button type="submit" class="btn-lms-login btn-verify">
             Verify & Generate
         </button>
-        
-        <p class="hint">Default Security Password: <strong>12345</strong></p>
+        {% if messages %}
+<div id="msg-container">
+    {% for message in messages %}
+        <p style="color: #d9534f; font-weight: bold; margin-top: 10px; font-size: 14px; text-align: center; line-height: 1.4;">
+            {{ message }}
+        </p>
+    {% endfor %}
+</div>
+{% endif %}
+        {% comment %} {% if messages %}
+        <div id="msg-container">
+        {% for message in messages %}
+            <p style="color: red; margin-top: 10px;">{{ message }}</p>
+        {% endfor %}
+        </div>
+        {% endif %} {% endcomment %}
+        {% comment %} <p class="hint">Default Security Password: <strong>12345</strong></p>{% endcomment %}
     </div>
 
+    </form> 
+{% comment %} 
     <!-- Final Digital ID Card -->
     <div id="final-id-card">
         <div class="id-card-container">
@@ -53,8 +74,49 @@
         
         <button onclick="resetIdPortal()" class="btn-reset">Generate Another ID</button>
     </div>
-</div>
+    </div>  {% endcomment %}
 
+ {% if user_data %}
+    <div id="final-id-card" style="display: block;">
+        <div class="id-card-container">
+            <div class="id-card-header">
+                <h4>VIKAS EDUCATION</h4>
+                <p>DIGITAL IDENTITY CARD</p>
+            </div>
+            
+            <div class="id-card-body">
+                <div class="profile-photo">
+                   {% if user_data.photo %}
+                      <img src="{{ user_data.photo.url }}" alt="Student Photo" class="student-img" style="width: 100px; height: 100px; border-radius: 50%;">
+                   {% else %}
+                      <div class="profile-circle">👤</div>
+                   {% endif %}
+                </div>
+                {% comment %} <div class="profile-circle">👤</div> {% endcomment %}
+                
+                <h3 id="display-id-name" >{{ user_data.first_name }} {{ user_data.middle_name }} {{ user_data.last_name }}</h3>
+                
+             
+                <hr>
+                
+                <p><b>ID NO:</b> <span id="display-id-val">{{ user_data.id }}</span></p>
+                <p><b>DEPARTMENT:</b> <span class="department">{{ user_data.course|default:"N/A" }}</span></p>
+                <p><b>EMAIL:</b> <span>{{ user_data.email }}</span></p>
+                <p><b>VALIDITY:</b> 2024-2027</p>
+            </div>
+            
+            <div class="id-card-footer">
+                Verified Digital Copy ({{ user_data.is_admin|yesno:"Admin,Student" }})
+            </div>
+        </div>
+        
+        <a href="{% url 'digital_id' %}" class="btn-reset">Generate Another ID</a>
+        {% comment %} <a href="/digital_id/">Generate Another ID</a> {% endcomment %}
+    </div>
+ </div>
+    <style>#id-login-box { display: none; }</style>
+ {% endif %}
+</div>
 <script src="{% static 'js/script.js' %}"></script>
 <script src="{% static 'js/digital_id.js' %}"></script>
 

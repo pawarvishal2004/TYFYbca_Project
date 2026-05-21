@@ -30,7 +30,7 @@
             <li><a href="{% url 'careers' %}">Careers</a></li>
             <li><a href="{% url 'contact' %}">Contact</a></li>
             <li><a href="{% url 'lms_login' %}" target="_blank">LMS Login</a></li>
-            <li><a href="{% url 'registration' %}" class="btn-admission">Admission</a></li>
+            <li><a href="{% url 'registration_page' %}" class="btn-admission">Admission</a></li>
         </ul>
     </nav>
 
@@ -39,7 +39,7 @@
         <div class="reg-container">
             <h2>Student Registration Form</h2>
             
-            <form id="regForm" action="{% url 'registration' %}" method="POST">
+            <form id="regForm" action="{% url 'registration_page' %}" method="POST">
                 {% csrf_token %}
                 <div class="form-row">
                     <input type="text" id="firstName" name="first_name" placeholder="First Name" required class="form-input">
@@ -48,7 +48,7 @@
                 </div>
 
                 <div class="form-row">
-                    <input type="tel" id="regPhone" name="phone" placeholder="Contact Number" 
+                    <input type="tel" id="regPhone" name="contact" placeholder="Contact Number" 
                            pattern="[0-9]{10}" title="Please enter 10 digit phone number" 
                            required class="form-input" minlength="10" maxlength="10">
                     <input type="email" id="regEmail" name="email" placeholder="Email Address" required class="form-input">
@@ -56,31 +56,41 @@
 
                 <div style="margin-bottom: 20px;">
                     <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #555;">Select Course:</label>
-                    <select id="courseSelect" required class="form-select">
+                    <select id="courseSelect" name="course" required class="form-select">
                         <option value="">-- Choose a Course --</option>
-                        <option value="bca">BCA (Bachelor of Computer Applications)</option>
-                        <option value="btech">B.Tech (Computer Science)</option>
-                        <option value="mca">MCA (Master of Computer Applications)</option>
-                        <option value="bsc">B.Sc (Information Technology)</option>
+                        <option value="BCA"> BCA (Bachelor of Computer Applications)</option>
+                        <option value="B.Tech">B.Tech (Computer Science)</option>
+                        <option value="MCA" >MCA (Master of Computer Applications)</option>
+                        <option value="B.Sc" >B.Sc (Information Technology)</option>
                     </select>
                 </div>
-
                 <div class="form-row">
     <div class="password-field">
         <input type="password" id="createPass" name="password" placeholder="Create Password" required class="form-input">
-        <span class="toggle-password" onclick="togglePass('createPass')">👁️</span>
+        <span class="toggle-password" onclick="togglePass('createPass')"></span>
     </div>
     <div class="password-field">
-        <input type="password" id="confirmPass" placeholder="Confirm Password" required class="form-input">
-        <span class="toggle-password" onclick="togglePass('confirmPass')">👁️</span>
+        <input type="password" id="confirmPass" name="cpassword" placeholder="Confirm Password" required class="form-input">
+        <span class="toggle-password" onclick="togglePass('confirmPass')"></span>
     </div>
 </div>
+    {%if messages %}
+        <div id="msg-container" style="background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endif %}
 
-                <button type="submit" onclick="validateRegistration()" class="btn-register">
+
+            
+                 {% comment %} onclick="validateRegistration()"{% endcomment %} 
+                <button type="submit"  class="btn-register">
                     Register & Pay Admission Fees
                 </button>
             </form>
-        </div>
+            
+           
 
         <div class="reg-sidebar">
             <div class="manual-box">

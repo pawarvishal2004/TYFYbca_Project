@@ -15,17 +15,41 @@
         <h2 style="color: #2c3e50; margin-bottom: 10px;">LMS Portal</h2>
         <p style="color: #7f8c8d; margin-bottom: 30px;">Please login to access your courses</p>
 
-        <form id="lmsLoginForm" action="{% url 'lms_dashboard' %}" method="GET">
-    <input type="email" id="lmsEmail" placeholder="Email" required class="lms-input">
+        <form id="lmsLoginForm" action="{% url 'lms_login' %}" method="POST">
+            {% csrf_token %}
+    <input type="email" name="email" id="lmsEmail" placeholder="Email" required class="lms-input">
     
-    <input type="password" id="lmsPassword" placeholder="Password" 
+    <input type="password" name="password" id="lmsPassword" placeholder="Password" 
            minlength="8" maxlength="16" required class="lms-input">
-    
+    <div class="login-box">
+      
+    <form ...>
+    {%if messages %}
+        <div id="msg-container" style="background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
     <button type="submit" class="btn-lms-login">Login</button>
+     <a id="rpage" href="{% url 'registration_page' %}" class="btn-admission">Registration</a>
+
 </form>
+        <br>
         
-        <p style="margin-top: 20px; font-size: 0.8rem; color: #888;">Forgot password? Contact Admin</p>
+        <a   style="margin-top: 20px; font-size: 0.8rem; color: #888;" href="{% url 'forget_password' %}" class="forgot-link">Forgot Password?</a>
     </div>
 <script src="{% static 'js/lms_login.js' %}"></script>
 </body>
 </html>
+<script>
+   
+                 setTimeout(function() {
+        var messageContainer = document.getElementById('msg-container');
+        if (messageContainer) {
+            messageContainer.style.display = 'none';
+        }
+    }, 5000);
+</script>

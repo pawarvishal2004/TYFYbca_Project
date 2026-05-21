@@ -206,3 +206,9 @@ function togglePass(fieldId) {
         field.type = "password";
     }
 }
+    setTimeout(function() {
+        var messageContainer = document.getElementById('msg-container');
+        if (messageContainer) {
+            messageContainer.style.display = 'none';
+        }
+        }, 5000);

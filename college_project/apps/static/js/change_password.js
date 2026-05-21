@@ -1,4 +1,11 @@
-// change_password.js - Change Password Page Specific JavaScript
+
+
+setTimeout(function() {
+        var messageContainer = document.getElementById('messages-container');
+        if (messageContainer) {
+            messageContainer.style.display = 'none';
+        }
+        }, 5000);
 document.addEventListener("DOMContentLoaded", function() {
 
     const form = document.getElementById('passwordChangeForm');
@@ -37,17 +44,3 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 });
-
-// 4. Toggle Eye Functionality (Add this outside DOMContentLoaded)
-function togglePasswordVisibility(fieldId) {
-    const passwordInput = document.getElementById(fieldId);
-    const eyeIcon = passwordInput.nextElementSibling;
-
-    if (passwordInput.type === "password") {
-        passwordInput.type = "text";
-        eyeIcon.innerText = "🔒"; // Change icon when visible
-    } else {
-        passwordInput.type = "password";
-        eyeIcon.innerText = "👁️";
-    }
-}

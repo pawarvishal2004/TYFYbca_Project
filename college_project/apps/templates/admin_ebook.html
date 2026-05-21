@@ -1,0 +1,128 @@
+ <!-- {% load static %} -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-book Management | Vikas Education Admin</title>
+    
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_ebook.css' %}">
+</head> 
+<body class="dashboard-body">
+
+<div class="ebook-container">
+    
+    <div class="ebook-header">
+        <h2>📚 E-Book Management</h2>
+        <button onclick="resetForm()" class="btn-upload-ebook">+ Upload New E-Book</button>
+    </div>
+</div>
+    <!-- Upload Form (same as before) -->
+<form id="ebook-form" onsubmit="handleEbookUpload(event)" method="POST" enctype="multipart/form-data">   
+ {% csrf_token %} 
+    <div class="upload-card" id="upload-form" >
+    
+        <h3>Upload New E-Book</h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Course</label>
+                <select id="ebook-course" name="ebook_course">
+                    <option value="BCA">BCA</option>
+                    <option value="B.Tech">B.Tech</option>
+                    <option value="MCA">MCA</option>
+                    <option value="B.Sc">B.Sc</option>
+                </select>
+            </div> 
+
+            <div class="form-group">
+                <label>Subject Code <small>(Optional)</small></label>
+                <input type="text" id="ebook-subject-code" name="ebook_subject_code" autocomplete="off" placeholder="e.g. DS101" 
+                       onkeyup="updateFileNamePreview()">
+            </div>
+
+            <div class="form-group">
+                <label>Subject Name <span style="color:red;">*</span></label>
+                <input type="text" id="ebook-subject" name="ebook_subject" autocomplete="off" placeholder="e.g. Data Structures" 
+                       onkeyup="updateFileNamePreview()">
+            </div> 
+
+            <div class="form-group">
+                <label>Upload PDF File</label>
+                <div class="file-upload-area" id="file-upload-area" onclick="document.getElementById('ebook-file').click()">
+                    <input type="file" id="ebook-file"  name="ebook_file" accept=".pdf" required hidden>
+                    <p>📄 Click to select PDF file</p>
+                    <span id="file-name-preview">No file selected</span>
+                </div>
+                <div id="upload-success" class="success-message" style="display:none;">
+                    ✅ File selected successfully!
+                </div>
+            </div>
+        </div>
+    </div>
+     <button type="submit" class="btn-upload-ebook">Upload E-Book</button>
+</form>
+    <!-- Filters + Search for Table -->
+    <div class="table-filters">
+        <h3>Recent Uploaded E-Books</h3>
+        
+        <div class="filter-row">
+            <select id="filter-course" onchange="filterEbooks()">
+                <option value="all">All Courses</option>
+                <option value="BCA">BCA</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="MCA">MCA</option>
+                <option value="B.Sc">B.Sc</option>
+            </select>
+
+            <select id="filter-subject" onchange="filterEbooks()">
+                <option value="all">All Subjects</option>
+            </select>
+
+            <input type="text" id="search-ebook" placeholder="Search by Subject Name or Code..." 
+                   onkeyup="filterEbooks()">
+        </div>
+    </div>
+<table class="ebook-table" id="ebook-table">
+    <thead>
+        <tr>
+            <th>Course</th>
+            <th>Subject Code</th>
+            <th>Subject Name</th>
+            <th>File Name</th>
+            <th>Upload Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="ebook-table-body">
+        {% for book in ebooks %}
+        <tr>
+            <td>{{ book.course }}</td>
+            <td><strong>{{ book.subject_code|default:"---" }}</strong></td>
+            <td>{{ book.subject_name }}</td>
+            <td class="file-name">
+                <!-- PDF download link -->
+                <a href="{{ book.pdf_file.url }}" target="_blank">
+                    {{ book.pdf_file.name|slice:"7:" }} <!-- 'ebooks/' prefix hatane ke liye -->
+                </a>
+            </td>
+            <td>{{ book.upload_date|date:"d-M-Y" }}</td>
+            <td>
+                <button class="btn-delete" onclick="confirmDelete('{{ book.id }}')">Delete</button>
+                {% comment %} <button class="btn-delete">Delete</button> {% endcomment %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align:center;">No E-Books found in database.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% comment %} 
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/admin_ebook.js' %}?v=1.2"></script> {% endcomment %}
+{% comment %} <script src="{% static 'js/admin_ebook.js' %}"></script> {% endcomment %}
+ </body>
+</html>

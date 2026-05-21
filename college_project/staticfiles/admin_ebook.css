@@ -1,0 +1,183 @@
+.ebook-container {
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+    margin: 15px;
+}
+
+.ebook-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.ebook-header h2 {
+    color: #2c3e50;
+    font-size: 1.9rem;
+}
+
+.upload-card {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    border: 2px dashed #3498db;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #34495e;
+}
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.file-upload-area {
+    border: 2px dashed #3498db;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.file-upload-area:hover {
+    background: #e3f2fd;
+    border-color: #2980b9;
+}
+
+.success-message {
+    color: #27ae60;
+    font-weight: 600;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.btn-upload-ebook {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 25px;
+    font-size: 1.05rem;
+}
+
+.btn-upload-ebook:hover {
+    background: #219653;
+}
+
+/* Table */
+.ebook-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.ebook-table th {
+    background: #34495e;
+    color: white;
+    padding: 16px 12px;
+    text-align: left;
+}
+
+.ebook-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.ebook-table tr:hover {
+    background: #f8f9fa;
+}
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+}
+
+.file-name {
+    color: #3498db;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.form-group small {
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}
+
+.success-message {
+    color: #27ae60;
+    font-weight: 600;
+    margin-top: 10px;
+    text-align: center;
+    padding: 8px;
+    background: #d4edda;
+    border-radius: 6px;
+}
+
+/* ... purana CSS same rahega ... */
+
+/* New Filter Styles */
+.table-filters {
+    margin-bottom: 20px;
+}
+
+.filter-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-row select, 
+.filter-row input {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    min-width: 180px;
+}
+
+.filter-row h3 {
+    margin: 0 15px 0 0;
+    color: #2c3e50;
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

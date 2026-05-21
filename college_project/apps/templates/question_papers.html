@@ -15,12 +15,12 @@
     <div class="qp-container">
         
         <div class="qp-header">
-            <h2>📖 Question Papers Repository</h2>
+            <h2 style="color: white;">Question Papers Repository</h2>
         </div>
 
         <div class="qp-search-wrapper">
             <input type="text" id="qpSearchInput" 
-                   placeholder="🔍 Search for Question Papers (e.g. BCA Sem 3, Java, DBMS)...">
+                   placeholder=" Search for Question Papers (e.g. BCA Sem 3, Java, DBMS)...">
         </div>
 
         <div class="qp-table-wrapper">
@@ -32,22 +32,26 @@
                         <th style="text-align: center;">Action</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td class="qp-title">BCA Semester 1 - Computer Fundamentals</td>
-                        <td class="action-cell">
-                            <a href="#" download class="btn-download">Download ↓</a>
+              <tbody>
+                    {% for qp in QuestionPapers %}
+                    <tr class="qp-row">
+                        <td>{{ forloop.counter }}</td>
+                        <td class="qp-title"> {{ qp.course }} - Semester {{ qp.semester }} -{{qp.subject_name }}</td>
+                        <td class="action-cell" style="text-align: center;">
+                            {% if qp.pdf_file %}
+                                <a href="{{ qp.pdf_file.url }}" download class="btn-download">Download ↓</a>
+                            {% else %}
+                                <span style="color: gray; font-size: 12px;">No File</span>
+                            {% endif %}
                         </td>
                     </tr>
+                    {% empty %}
                     <tr>
-                        <td>2</td>
-                        <td class="qp-title">BCA Semester 3 - Core Java</td>
-                        <td class="action-cell">
-                            <a href="#" download class="btn-download">Download ↓</a>
+                        <td colspan="3" style="text-align: center; color: #888; padding: 20px;">
+                            No question papers available in the repository at the moment.
                         </td>
                     </tr>
-                    <!-- Add more rows as needed -->
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

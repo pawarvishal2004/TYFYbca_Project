@@ -16,6 +16,9 @@ function togglePaymentButtons(mode) {
     }
 }
 
+
+
+
 // 2. Submit Student Details (Unlock Docs)
 function submitStudentDetails() {
     const fields = ['studentName', 'studentAddress', 'studentMobile', 'parentMobile', 'studentEmail', 'aadharNo'];
@@ -33,7 +36,7 @@ function submitStudentDetails() {
     // Lock Section 1, Unlock Section 2
     document.getElementById('sec-student').classList.add('section-success-locked');
     document.getElementById('sec-docs').classList.remove('section-disabled');
-    alert("✅ Student Details Saved. Please upload documents.");
+    // alert("✅ Student Details Saved. Please upload documents.");
 }
 
 // 3. Submit Documents (Unlock Payment)
@@ -41,53 +44,48 @@ function submitStudentDetails() {
 function submitDocDetails() {
     const files = document.querySelectorAll('#sec-docs input[type="file"]');
     let allUploaded = true;
-    files.forEach(f => { if(f.files.length === 0) allUploaded = false; });
+    
+    // Check if all files are selected
+    files.forEach(f => { 
+        if(f.files.length === 0) allUploaded = false; 
+    });
 
     if (!allUploaded) {
         alert("❌ Please upload all required documents.");
         return;
     }
 
-    // 1. Hide Button and Show Timer
-    const verifyBtn = document.getElementById('btnVerifyDocs');
-    const timerDiv = document.getElementById('verificationTimer');
-    const timerClock = document.getElementById('timerClock');
-    
-    verifyBtn.style.display = "none";
-    timerDiv.style.display = "block";
-
-    let timeRemaining = 5 * 60; // 5 minutes in seconds
-
-    // 2. Start Countdown
-    const countdown = setInterval(function() {
-        let minutes = Math.floor(timeRemaining / 60);
-        let seconds = timeRemaining % 60;
-
-        // Formatting (e.g., 04:09)
-        seconds = seconds < 10 ? '0' + seconds : seconds;
-        timerClock.innerText = `0${minutes}:${seconds}`;
-
-        if (timeRemaining <= 0) {
-            clearInterval(countdown);
-            completeVerification(); // Timer khatam hone par next step
-        }
-        timeRemaining--;
-    }, 1000);
-
-    alert("⌛ Documents submitted! Admin is verifying your documents. Please wait for 5 minutes.");
+    // Timer dikhane ke bajaye ab direct completeVerification call hoga
+    alert("✅ Documents submitted successfully!");
+    completeVerification(); 
 }
 
-// Function to unlock payment after timer
+
 function completeVerification() {
-    // Hide timer div
-    document.getElementById('verificationTimer').style.display = "none";
+    // Agar timer ka div HTML mein hai toh use hide kar dein
+    const timerDiv = document.getElementById('verificationTimer');
+    if (timerDiv) {
+        timerDiv.style.display = "none";
+    }
     
-    // Standard locking/unlocking logic
+    // Section 2 ko lock karein aur Section 3 (Payment) ko unlock karein
     document.getElementById('sec-docs').classList.add('section-success-locked');
     document.getElementById('sec-payment').classList.remove('section-disabled');
     
-    alert("✅ Documents Verified by Admin! You can now proceed to Payment.");
+    alert("✅ Verification Complete! You can now proceed to Payment.");
 }
+
+// // Function to unlock payment after timer
+// function completeVerification() {
+//     // Hide timer div
+//     document.getElementById('verificationTimer').style.display = "none";
+    
+//     // Standard locking/unlocking logic
+//     document.getElementById('sec-docs').classList.add('section-success-locked');
+//     document.getElementById('sec-payment').classList.remove('section-disabled');
+    
+//     alert("✅ Documents Verified by Admin! You can now proceed to Payment.");
+// }
 // 4. Handle Payment Button Clicks
 function handleAdmissionSubmit(type) {
     currentPaymentType = type;
@@ -143,6 +141,7 @@ function closeReceipt() {
 // 7. Final Submission logic
 function finalSubmission(mode = 'Online') {
     alert(`🎉 Success! Admission for ${document.getElementById('studentName').value} has been submitted successfully (${mode}).`);
+    alert("thank you.");
     location.reload(); 
 }
 
@@ -223,3 +222,81 @@ async function downloadReceipt() {
         alert("Something went wrong while generating PDF.");
     }
 }
+
+function submitDocDetails() {
+    let formData = new FormData();
+    const photoFile = document.getElementById('docPhoto').files[0];
+    if(!photoFile) { alert("Please select a photo"); return; }
+    
+    // Student Details
+    formData.append('name', document.getElementById('studentName').value);
+    formData.append('address', document.getElementById('studentAddress').value);
+    formData.append('mobile', document.getElementById('studentMobile').value);
+    formData.append('parent_mobile', document.getElementById('parentMobile').value);
+    formData.append('email', document.getElementById('studentEmail').value);
+    formData.append('aadhar_no', document.getElementById('aadharNo').value);
+    
+    // Documents (Input names should match request.FILES.get in Django)
+    formData.append('docPhoto', document.getElementById('docPhoto').files[0]);
+    formData.append('docSign', document.getElementById('docSign').files[0]);
+    formData.append('doc10', document.getElementById('doc10').files[0]);
+    formData.append('doc12', document.getElementById('doc12').files[0]);
+    
+    const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+
+
+    fetch('/fees_page/', { 
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrftoken },
+        body: formData
+    })
+    .then(response => {
+        if (!response.ok) {
+            // This catches 404, 500, etc.
+            throw new Error(`Server returned ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.status === 'success') {
+            alert(data.message);
+            completeVerification(); 
+        } else {
+            alert("Error: " + data.message);
+        }
+    })
+    .catch(error => {
+        console.error("Full Error details:", error);
+        alert("Server error! Check Django console for details.");
+    });
+}
+
+    // URL path wahi rakhein jo urls.py mein diya hai
+    fetch('/fees_page/',{ 
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrftoken },
+        body: formData
+    })
+    .then(response => response.json()
+    .then(data => {
+        if (data.status === 'success') {
+            alert(data.message);
+            completeVerification(); 
+        }
+         else {
+            alert(data.message); // Yaha error message dikhega (Register first wala)
+        }
+        })
+         .catch(error => {
+          alert("Server error! Please check your connection.");
+         })
+         );
+         setTimeout(function() {
+        var messageContainer = document.getElementById('msg-container');
+        if (messageContainer) {
+            messageContainer.style.display = 'none';
+        }
+        }, 5000);
+
+// }

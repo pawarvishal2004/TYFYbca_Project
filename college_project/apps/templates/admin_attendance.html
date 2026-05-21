@@ -1,0 +1,133 @@
+ {% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management</title>
+     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_attendance.css' %}">
+</head>
+<body>
+<div class="attendance-container">
+    
+    <!-- Header -->
+     {% csrf_token %}
+    <div class="attendance-header">
+        <h2><i>📋</i> Student Attendance Management</h2>
+        <div class="header-actions">
+            <div class="date-picker">
+                <label>Date:</label>
+                <input type="date" id="attendance-date" value="{% now 'Y-m-d' %}">
+            </div>
+            <button onclick="openAddStudentModal()" class="btn-add-student">
+        <i>➕</i> Add Student
+    </button>
+    <button onclick="loadAttendance()" class="btn-load">
+        <i>🔄</i> Load Attendance
+    </button>
+</div>
+{% comment %} 
+<thead>
+    <tr>
+        <th>Roll No</th>
+        <th>Student Name</th>
+        <th>Course</th>
+        <th>Status</th>
+        <th>Action</th>
+        <th>Manage</th> </tr>
+</thead>  {% endcomment %}
+
+<div id="addStudentModal" class="attendance-modal">
+    <div class="modal-content">
+        <h3>Add New Student</h3>
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" id="new-student-name" placeholder="Enter Name">
+        </div>
+        <div class="form-group">
+            <label>Roll Number:</label>
+            <input type="text" id="new-student-roll" placeholder="Enter Roll No">
+        </div>
+        <div class="form-group">
+            <label>Course:</label>
+            <select id="new-student-course">
+                <option value="BCA">BCA</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="MCA">MCA</option>
+                <option value="B.Sc">B.Sc</option>
+            </select>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn-submit">Add Student</button>
+            <button type="button" class="btn-cancel">Cancel</button>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-row">
+        <div class="filter-group">
+            <label>Class / Course:</label>
+            <select id="course-filter" onchange="loadAttendance()">
+                <option value="">All Courses</option>
+                <option value="BCA">BCA</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="MCA">MCA</option>
+                 <option value="B.Sc">B.Sc</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Search Student:</label>
+            <input type="text" id="search-student" placeholder="Student name or roll no..." 
+                   onkeyup="filterStudents()">
+        </div>
+
+        <div class="stats">
+            <span><strong id="present-count">0</strong> Present</span>
+            <span><strong id="absent-count">0</strong> Absent</span>
+            <span><strong id="total-count">0</strong> Total</span>
+        </div>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="table-container">
+        <table class="attendance-table" id="attendance-table">
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="attendance-body">
+                <!-- Dynamic rows will be added by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="attendance-footer">
+        <button onclick="markAllPresent()" class="btn-present-all">
+            ✅ Mark All Present
+        </button>
+        <button onclick="markAllAbsent()" class="btn-absent-all">
+            ❌ Mark All Absent
+         </button>
+    {% comment %} onclick="saveAttendance()"  {% endcomment %}
+        <button type="submit" onclick="saveAttendance()" class="btn-save-attendance">
+            💾 Save Attendance
+        </button>
+    </div>
+
+</div>
+
+{% comment %} <script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/admin_attendance.js' %}"></script> {% endcomment %}
+
+</body>
+</html>

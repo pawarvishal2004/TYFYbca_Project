@@ -1,0 +1,121 @@
+<!-- {% load static %} -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Fees Tracker | Vikas Education</title>
+    
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_offline_fees.css' %}">
+</head>
+<body>
+
+<div class="fees-container">
+    <div class="fees-header">
+        <h2>💰 Offline Fees Tracker</h2>
+        {% csrf_token %}
+        <button onclick="openAddFeeModal()" class="btn-add-student">➕ Add New Student Entry</button>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="fees-stats">
+        <div class="fee-card tuition">
+            <h4>Total Tuition Fees Collected</h4>
+            <p>₹ <span id="total-tuition">0</span></p>
+        </div>
+        <div class="fee-card university">
+            <h4>Total University Fees Collected</h4>
+            <p>₹ <span id="total-university">0</span></p>
+        </div>
+        <div class="fee-card total">
+            <h4>Grand Total Collected</h4>
+            <p>₹ <span id="grand-total">0</span></p>
+        </div>
+    </div>
+
+    <div class="fees-filters">
+        <input type="text" id="search-fee-student" placeholder="Search by Roll No or Name..." onkeyup="filterFees()">
+        <select id="filter-course" onchange="filterFees()">
+            <option value="">All Courses</option>
+            <option value="BCA">BCA</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="MCA">MCA</option>
+            <option value="B.Sc">B.Sc</option>
+        </select>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="fees-table" id="fees-table">
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Total Fees</th>
+                    <th>Tuition Paid</th>
+                    <th>University Paid</th>
+                    <th>Total Paid</th>
+                    <th>Remaining</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="fees-table-body"></tbody>
+        </table>
+    </div>
+{% comment %} 
+    <div class="total-summary-row">
+        <strong>Total Fees Paid by All Students:</strong> 
+        ₹ <span id="total-fees-paid">0</span>
+    </div> {% endcomment %}
+</div>
+
+<!-- Add / Update Fee Modal -->
+<div id="addFeeModal" class="fee-modal">
+    <div class="fee-modal-content">
+        <h3 id="modal-title">Add / Update Fee Record</h3>
+        
+        <div class="fee-form-grid">
+            <input type="text" id="fee-roll" placeholder="Roll Number *" readonly>
+            <input type="text" id="fee-name" placeholder="Student Name *">
+            
+            <select id="fee-course">
+                <option value="BCA">BCA</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="MCA">MCA</option>
+                <option value="B.Sc">B.Sc</option>
+            </select>
+
+            <div class="input-with-plus">
+                <input type="number" id="fee-total-tuition" placeholder="Total Tuition Fee">
+            </div>
+            <div class="input-with-plus">
+                <input type="number" id="fee-total-univ" placeholder="Total University Fee">
+            </div>
+
+            <!-- Tuition Paid with + button -->
+            <div class="input-with-plus">
+                <input type="number" id="fee-tuition-paid" placeholder="Tuition Fee Paid" readonly>
+                <button type="button" class="plus-btn" onclick="addExtraAmount('tuition')">+</button>
+            </div>
+
+            <!-- University Paid with + button -->
+            <div class="input-with-plus">
+                <input type="number" id="fee-univ-paid" placeholder="University Fee Paid" readonly>
+                <button type="button" class="plus-btn" onclick="addExtraAmount('university')">+</button>
+            </div>
+        </div>
+
+        <div class="modal-btns">
+            <button  type="button" onclick="saveFeeEntry()" class="btn-save">Save Entry</button>
+            <button type="button" onclick="closeAddFeeModal()" class="btn-close">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/admin_offline_fees.js' %}"></script> 
+
+</body>
+</html>

@@ -8,6 +8,8 @@
     
     <link rel="stylesheet" href="{% static 'style.css' %}">
     <link rel="stylesheet" href="{% static 'admin_dashboard.css' %}">
+      {% comment %} <link rel="stylesheet" href="{% static 'admin_pyq.css' %}">     {% endcomment %}
+
     
 </head>
 <body class="dashboard-body">   
@@ -15,6 +17,7 @@
     <!-- Mobile Navigation -->
     <div class="mobile-nav">
         <h3>Vikas Education LMS - Admin</h3>
+       
         <div id="menu-toggle">☰</div>
     </div>
 
@@ -28,6 +31,7 @@
         <ul class="menu-list">
             <!-- 1. Attendance -->
              <li onclick="switchTab('dashboard')" class="menu-item">🏠 Dashboard</li>
+             <li onclick="switchTab('student-mgm')" class="menu-item">👨‍🎓 Student Management</li>
             <li onclick="switchTab('attendance')" class="menu-item">📋 Attendance</li>
 
             <!-- 2. Offline Fees Tracker -->
@@ -43,9 +47,8 @@
             </li>
             <ul id="study-dropdown" class="dropdown-menu">
                 <li onclick="switchTab('ebook')" class="menu-item">📖 E-book</li>
-                <li onclick="switchTab('question-papers')" class="menu-item">❓ Question Papers</li>
+               <li onclick="switchTab('question-papers')" class="menu-item">❓ Question Papers</li> 
             </ul>
-
             <!-- 5. Settings (Toggle) -->
             <li>
                 <div onclick="toggleSettings()" class="menu-item toggle-header">
@@ -63,11 +66,12 @@
     <!-- Main Content Area -->
     <div id="main-content-area">
         <div class="top-header">
-            <h2>Welcome, ABC (Admin)</h2>
+            <h2>Welcome to admin dashboard</h2>
             <button onclick="logoutUser()" class="btn-logout">Logout</button>
         </div>
 
-        <div class="content-wrapper">
+
+<div class="content-wrapper">
  <!-- ====================== DASHBOARD SECTION ====================== -->
 
 <div id="section-dashboard">
@@ -75,16 +79,49 @@
     <div class="admin-dashboard-container">
 
         <!-- Left: Form Container (Big White Box) -->
-        <div class="form-column">
-            <div id="dynamic-form-area" style="display: none;"></div>
+     <div class="form-column">
+    <div id="dynamic-form-area" style="display: none;"></div>
 
-            <!-- Default Message -->
-            <div id="default-message" class="default-box">
-                <h2>Welcome to Admin Dashboard</h2>
-                <p>Click any card on the right to add News, Courses or Events.</p>
+    <div id="default-message" class="default-box" style="padding: 20px; overflow-x: auto;">
+        <h2 style="margin-bottom: 20px; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">
+            📥 Student & Contact Messages
+        </h2>
+     
+        {% if contact_messages %}
+            <table class="messages-table" style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95rem;">
+                <thead>
+                    <tr style="background-color: #34495e; color: white; text-align: left;">
+                        <th style="padding: 12px; border: 1px solid #ddd;">Name</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Email</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Subject</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Message</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for msg in contact_messages %}
+                        <tr style="border-bottom: 1px solid #ddd; background-color: {% cycle '#ffffff' '#f9f9f9' %};">
+                            <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold; color: #2c3e50;">{{ msg.name }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd; color: #7f8c8d;">{{ msg.email }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd; font-weight: 600; color: #2980b9;">{{ msg.subject }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd; max-width: 250px; word-wrap: break-word; color: #555;">{{ msg.message }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd; font-size: 0.85rem; color: #95a5a6;">{{ msg.created_at|date:"d-M-Y H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div style="text-align: center; padding: 40px; color: #7f8c8d;">
+                <p style="font-size: 1.2rem; margin-bottom: 10px;">Bhai, abhi tak koi message nahi aaya hai!</p>
+                <small>Click any card on the right to add News, Courses or Events.</small>
             </div>
-        </div>
-
+        {% endif %}
+    </div>
+</div>
+<form method="POST" action="" class="dynamic-form">
+    {% csrf_token %}
+    <input type="hidden" name="csrfmiddlewaretoken" value="${csrfToken}">
+    <input type="hidden" name="action_type" value="publish_news">
         <!-- Right: 3 Action Cards -->
         <div class="action-cards-column">
             <div class="action-card" onclick="showForm('news')">
@@ -104,40 +141,67 @@
                 <h3>Add Events</h3>
                 <p>Create upcoming events</p>
             </div>
+            
+            {% if messages %}
+                <div id="messages-dash" style="margin-top: 15px;">
+                    {% for message in messages %}
+                        <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" 
+                             style="padding: 10px; margin-bottom: 15px; border-radius: 5px; font-size: 0.9rem;
+                                    {% if message.tags == 'error' %} background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; {% else %} background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; {% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
         </div>
-
+</form>
     </div>
 
-</div>            <!-- New Admin Sections -->
+</div>   
+
+
+        <!-- New Admin Sections -->
+            <div id="section-student-mgm" style="display: none;">
+                 {% include 'admin_studentmgm.html' %}
+             </div>
+
             <div id="section-attendance" style="display: none;">
-                {% include 'admin_attendance.html' %}
+                 {% include 'admin_attendance.html' %} 
             </div>
+
 
             <div id="section-offline-fees" style="display: none;">
-                {% include 'admin_offline_fees.html' %}
+              {% include 'admin_offline_fees.html' %} 
             </div>
 
-            <!-- Reuse existing includes where possible -->
-            <div id="section-result" style="display: none;">
-                {% include 'result_page.html' %}
+           
+            <div id="section-ebook" style="display: none;">
+              {% include 'admin_ebook.html' %}
+            </div>
+            
+
+            <div id="section-question-papers" class="dashboard-section" style="display: none;">
+              {% include 'admin_pyq.html' %}
             </div>
 
             <div id="section-change-password" style="display: none;">
-               {% include 'change_password.html' %}
-            </div>
-            
-            <div id="section-ebook" style="display: none;">
-              {% include 'ebook.html' %}
+               {% include 'admin_changepassword.html' %}
             </div>
 
-            <div id="section-question-papers" style="display: none;">
-              {% include 'question_papers.html' %}
+             <!-- Reuse existing includes where possible -->
+            <div id="section-result" style="display: none;">
+                {% include 'admin_result.html' %}
             </div>
-        </div>
-    </div>
 
-    <script src="{% static 'js/script.js' %}"></script>
-    <script src="{% static 'js/admin_dashboard.js' %}"></script>
+            </div>
 
+    <script src="{% static '/js/script.js' %}"></script>
+     <script src="{% static '/js/admin_dashboard.js' %}"></script>
+    <script src="{% static '/js/admin_attendance.js' %}"></script>
+        <script src="{% static '/js/admin_offline_fees.js' %}"></script>
+        <script src="{% static '/js/admin_result.js' %}"></script>
+    <script src="{% static '/js/admin_ebook.js' %}?v=1.2"></script> 
+     <script src="{% static 'js/admin_pyq.js' %}?v=999.9"></script> 
+ 
 </body>
 </html>

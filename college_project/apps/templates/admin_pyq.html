@@ -1,0 +1,149 @@
+ {% load static %}
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Papers | Vikas Education Admin</title>
+    
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_pyq.css' %}"> 
+    </head>
+<body class="dashboard-body"> 
+<div class="qp-container">
+    
+    <div class="qp-header">
+        <h2>❓ Question Papers Management</h2>
+
+        <button onclick="resetQPForm()" class="btn-upload-qp">+ Upload New Question Paper</button>
+        {% comment %} <button onclick="resetQPForm()" class="btn-upload-qp">+ Upload New Question Paper</button> {% endcomment %}
+    </div>
+
+    <!-- Upload Form -->
+{% comment %} <form id="qp-form" onsubmit="handleQPUpload(event)" method="POST" enctype="multipart/form-data">   
+        {% csrf_token %} {% endcomment %}
+  <form id="qp-form" onsubmit="handleQpUpload(event)" action="/upload-question-paper/" method="POST" enctype="multipart/form-data">  
+    {% csrf_token %}
+    <div class="qp-upload-card" id="qp-upload-card">
+        <h3>Upload Previous Year Question Paper</h3>
+        <div class="qp-grid" id="qp-grid">
+            <div class="form-group">
+                <label> course <span style="color:red;">*</span></label>
+                <select id="qp-course" name="qp_course">
+                    <option value="BCA">BCA</option>
+                    <option value="B.TECH">B.TECH</option>
+                    <option value="MCA">MCA</option>
+                    <option value="B.Sc">B.Sc</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>semester <small>(Optional)</small></label>
+                <select id="qp-semester" name="qp_semester">
+                    <option value="">Not Selected</option>
+                    <option value="1">1st Semester</option>
+                    <option value="2">2nd Semester</option>
+                    <option value="3">3rd Semester</option>
+                    <option value="4">4th Semester</option>
+                    <option value="5">5th Semester</option>
+                    <option value="6">6th Semester</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>subject Name <span style="color:red;">*</span></label>
+                <input type="text" id="qp-subject" name="qp_subject" placeholder="e.g. Data Structures" 
+                       onkeyup="updateQPFileNamePreview()" required>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Question Paper (PDF)</label>
+                <div class="file-upload-area" id="qp-file-area" onclick="document.getElementById('qp-file').click()">
+                    <input type="file" id="qp-file" name="qp_file" accept=".pdf" hidden required>
+                    <p>📄 Click to select PDF file</p>
+                    <span id="qp-file-preview">No file selected</span>
+                </div>
+                <div id="qp-upload-success" class="success-message" style="display:none;">
+                    ✅ File selected successfully!
+                </div>
+            </div>
+        </div>
+       
+     {% comment %} onclick="uploadQuestionPaper()" {% endcomment %}
+        {% comment %} <button type="submit" class="btn-upload-qp">Upload Question Paper</button> {% endcomment %}
+    </div>
+<button type="submit" class="btn-upload-qp">Upload Question Paper</button>
+</form>
+    <!-- Filters -->
+    <div class="table-filters" id="qp-table-filters"> 
+        <h3>Recent Uploaded Question Papers</h3>
+        <select id="filter-qp-course" onchange="filterQPTable()">
+            <option value="all">All Courses</option>
+            <option value="BCA">BCA</option>
+            <option value="B.TECH">B.TECH</option>
+            <option value="MCA">MCA</option>
+            <option value="B.Sc">B.Sc</option>
+        </select>
+        <input type="text" name="search-qp" id="search-qp" placeholder="Search by Subject Name..." 
+               onkeyup="filterQPTable()">
+    </div>
+
+    <table class="qp-table" id="qp-table">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Semester</th>
+                <th>Subject Name</th>
+                <th>File Name</th>
+                <th>Upload Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="qp-table-body"> 
+            
+    {% for item in QuestionPapers %}
+    <tr>
+        <td>{{ item.course }}</td>
+        <td>{{ item.semester }}</td>
+        <td>{{ item.subject_name }}</td>
+        <td><a href="{{ item.pdf_file.url }}" target="_blank">{{ item.pdf_file.name }}</a></td>
+        <td>{{ item.upload_date|date:"d M Y" }}</td>
+        <td>
+           
+   <button class="btn-delete" style="background:#e74c3c; color:white; border:none; padding:5px 10px; cursor:pointer; border-radius:4px;" 
+           onclick="confirmDeleteQP('{{ item.id }}')">Delete</button>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" style="text-align: center; color: #7f8c8d;">No Question Papers uploaded yet.</td>
+    </tr>
+    {% endfor %}
+</tbody>
+            {% comment %} {% for qp in question_papers %}
+        <tr>
+            <td>{{ qp.course }}</td>
+            <td>{{ qp.semester|default:"-" }}</td>
+            <td><strong>{{ qp.subject_name }}</strong></td>
+            <td><a href="{{ qp.pdf_file.url }}" target="_blank" class="file-name">{{ qp.pdf_file.name }}</a></td>
+            <td>{{ qp.upload_date|date:"d-b-Y" }}</td>
+            <td>
+                <button onclick="deleteQP({{ qp.id }})" class="btn-delete" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">Delete</button>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align: center;">No question papers found in db.</td>
+        </tr>
+        {% endfor %} {% endcomment %}
+        
+    </table>
+</div>
+{% comment %} 
+
+  <script src="{% static 'js/script.js' %}"></script>
+ <script src="{% static 'js/admin_pyq.js' %}?v=1.2"></script>  {% endcomment %}
+ {% comment %} <script src="{% static 'js/admin_pyq.js' %}"></script> {% endcomment %}
+
+</body>
+</html>

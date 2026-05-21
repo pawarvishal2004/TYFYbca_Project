@@ -65,6 +65,7 @@ body.lms-login-body {
     font-size: 1.05rem;
     transition: all 0.3s ease;
     margin-top: 10px;
+    margin-bottom: 20px;
 }
 
 .btn-lms-login:hover {
@@ -79,6 +80,39 @@ body.lms-login-body {
     font-size: 0.85rem;
     color: #888;
 }
+ #rpage {
+    display: inline-block; /* Ye zaroori hai padding ke liye */
+    background-color: #5d9c77 !important; /* Force apply karne ke liye */
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: inline-block;
+}
+
+
+.forgot-link {
+    color: #e74c3c;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.forgot-link:hover {
+    color: #c0392b;
+    text-decoration: underline;
+}
+
+/* Hover effect bhi add kar dein taaki pata chale button hai */
+#rpage:hover {
+    background-color: #4a7e5f;
+    transform: translateY(-2px);
+}
+
+
 
 /* ====================== LMS LOGIN MOBILE RESPONSIVENESS ====================== */
 

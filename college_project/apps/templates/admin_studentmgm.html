@@ -1,0 +1,163 @@
+{% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Student Management System | Admin</title>
+      <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_studentmgm.css' %}">
+</head>
+<body>
+
+    <div class="student-mgm-container">
+        <!-- Temporary Debug -->
+<div style="background: #ffe; padding: 10px; margin: 10px 0;">
+   
+</div>
+      
+        <div class="table-header-actions">
+            <h2>👨‍🎓 Student Management System</h2>
+            <div class="filter-controls">
+                <select id="filter-course" class="lms-input-small">
+                    <option value="">Select Course</option>
+                    <option value="BCA">BCA</option>
+                    <option value="B Tech">B Tech</option>
+                    <option value="MCA">MCA</option>
+                    <option value="B.Sc">B.Sc</option>
+                </select>
+                <select id="filter-year" class="lms-input-small">
+                    <option value="">Select Year</option>
+                    <option value="FY">FY</option>
+                    <option value="SY">SY</option>
+                    <option value="TY">TY</option>
+                </select>
+                <input type="text" id="student-search" placeholder="Search by name..." class="lms-input-small">
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Gmail</th>
+                        <th>contact no</th>
+                        <th>parents contact</th>
+                        <th>Documents</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body">
+    {% for s in all_data %}
+    <tr>
+        <td data-label="Student Name">
+            <input type="text" value="{{ s.full_name }}" class="edit-input">
+        </td>
+        <td data-label="Course">
+            <select class="edit-input">
+                <option value="BCA" {% if s.course == 'BCA' %}selected{% endif %}>BCA</option>
+                <option value="B.Tech" {% if s.course == 'B.Tech' %}selected{% endif %}>B.Tech</option>
+                <option value="MCA" {% if s.course == 'MCA' %}selected{% endif %}>MCA</option>
+                <option value="B.Sc" {% if s.course == 'B.Sc' %}selected{% endif %}>B.Sc</option>
+            </select>
+        </td>
+        <td data-label="Gmail">
+            <input type="email" value="{{ s.email }}" class="edit-input">
+        </td>
+        <td data-label="contact no">
+            <input type="text" value="{{ s.mobile }}" class="edit-input">
+        </td>
+        <td data-label="parents contact">
+            <input type="text" value="{{ s.parent_mobile }}" class="edit-input">
+        </td>
+       <td data-label="Documents">
+    <div class="doc-actions" style="display: flex; flex-direction: column; gap: 5px;">
+        {% if s.photo %}
+            <a href="{{ s.photo }}" target="_blank" class="btn-view">📷 Photo</a>
+        {% endif %}
+        
+        {% if s.signature %}
+            <a href="{{ s.signature }}" target="_blank" class="btn-view">✍️ Sign</a>
+        {% endif %}
+        
+        {% if s.marksheet_10th %}
+            <a href="{{ s.marksheet_10th }}" target="_blank" class="btn-view">📄 10th</a>
+        {% endif %}
+
+        {% if s.marksheet_12th %}
+            <a href="{{ s.marksheet_12th }}" target="_blank" class="btn-view">📄 12th</a>
+        {% endif %}
+
+        {% if not s.photo and not s.marksheet_10th %}
+            <span style="color:gray; font-size: 12px;">No Files Uploaded</span>
+        {% endif %}
+    </div>
+</td>
+        <td data-label="Actions">
+            <button class="btn-save" onclick="saveStudentData(this, '{{ s.id }}')">Save</button>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7" style="text-align: center; padding: 20px;">
+            Database mein koi student nahi mila.
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+{% comment %}                 
+                <tbody id="student-table-body">
+    <tr>
+        <td data-label="Student Name"><input type="text" value="Jay Roe" class="edit-input"></td>
+        <td data-label="Course">
+            <select class="edit-input">
+                <option selected>MCA</option>
+                <option>BCA</option>
+                <option>BBA</option>
+            </select>
+        </td>
+        <td data-label="Batch"><input type="text" value="2024-26" class="edit-input"></td>
+        <td data-label="Gmail"><input type="email" value="jay@gmail.com" class="edit-input"></td>
+        <td data-label="Payment Mode"><span class="badge online">Online</span></td>
+        <td data-label="Univ. Fees">₹ 26,000</td>
+        <td data-label="Tuition Fees">₹ 98,000</td>
+        <td data-label="Documents">
+            <button class="btn-view-doc" onclick="viewDocument('marksheet.pdf')">📄 View</button>
+        </td>
+        <td data-label="Actions">
+            <button class="btn-save" onclick="saveStudentData(this)">Save</button>
+        </td>
+    </tr>
+
+    <tr>
+        <td data-label="Student Name"><input type="text" value="Ram Patil" class="edit-input"></td>
+        <td data-label="Course">
+            <select class="edit-input">
+                <option>MCA</option>
+                <option selected>BCA</option>
+                <option>BBA</option>
+            </select>
+        </td> 
+        <td data-label="Batch"><input type="text" value="2025-28" class="edit-input"></td>
+        <td data-label="Gmail"><input type="email" value="ram@gmail.com" class="edit-input"></td>
+        <td data-label="Payment Mode"><span class="badge offline">Offline</span></td>
+        <td data-label="Univ. Fees">₹ 26,000</td>
+        <td data-label="Tuition Fees">₹ 98,000</td>
+        <td data-label="Documents">
+            <button class="btn-view-doc" onclick="viewDocument('id_card.jpg')">📄 View</button>
+        </td>
+        <td data-label="Actions">
+            <button class="btn-save" onclick="saveStudentData(this)">Save</button>
+        </td>
+    </tr>
+</tbody>  {% endcomment %}
+            </table>
+        </div>
+    </div>
+
+    <script src="{% static '/js/script.js' %}"></script>
+<script src="{% static 'js/admin_studentmgm.js' %}"></script>
+</body>
+</html> 

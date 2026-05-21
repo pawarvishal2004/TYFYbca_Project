@@ -54,7 +54,7 @@
     position: fixed;
     left: 0;
     top: 0;
-    transition: 0.3s;
+    transition:all 0.3s ease;
     z-index: 1000;
     color: white;
     overflow-y: auto;
@@ -123,7 +123,7 @@
     padding: 20px;
     box-sizing: border-box;
     background: #f4f7f6;
-    transition: 0.3s;
+    transition:all 0.3s ease;
 }
 
 /* Top Header Bar */
@@ -197,8 +197,8 @@
 
 .admin-dashboard-container {
     display: grid;
-    grid-template-columns: 2.2fr 1fr;   /* Form bada | Cards chhote */
-    gap: 35px;
+    grid-template-columns: 1.8fr 1.2fr;   /* Form bada | Cards chhote */
+    gap: 25px;
     margin-top: 15px;
     align-items: start;
 }
@@ -480,4 +480,25 @@
     .dynamic-form h2 {
         font-size: 1.2rem;
     }
+}
+
+
+/* Messages Table Styling */
+.messages-table tbody tr:hover {
+    background-color: #f1f2f6 !important;
+    transition: background-color 0.2s ease;
+}
+
+.messages-table th {
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+/* Scrollbar handle for long messages container */
+#default-message::-webkit-scrollbar {
+    height: 6px;
+}
+#default-message::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
 }

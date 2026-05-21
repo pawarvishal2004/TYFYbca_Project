@@ -16,7 +16,7 @@
         
         <!-- Header -->
         <div class="result-header">
-            <h2>📊 Examination Results</h2>
+            <h2style="color: white;" >Examination Results</h2>
             <p>Download the result PDF to check your total score and qualifying status.</p>
         </div>
 
@@ -31,25 +31,31 @@
                         <th style="text-align: center;">Action</th>
                     </tr>
                 </thead>
-                <tbody id="resultTableBody">
-                    <tr class="result-row">
-                        <td data-label="Exam Name">Internal Assessment - 2024</td>
-                        <td data-label="Semester">BCA Sem 4</td>
-                        <td data-label="Published Date">March 15, 2024</td>
-                        <td class="action-cell">
-                            <a href="#" download class="btn-result-download">Download PDF ↓</a>
-                        </td>
-                    </tr>
-                    <tr class="result-row">
-                        <td data-label="Exam Name">Annual Semester Exam - 2023</td>
-                        <td data-label="Semester">BCA Sem 3</td>
-                        <td data-label="Published Date">Nov 20, 2023</td>
-                        <td class="action-cell">
-                            <a href="#" download class="btn-result-download">Download PDF ↓</a>
-                        </td>
-                    </tr>
-                    <!-- Add more rows here -->
-                </tbody>
+              <tbody id="resultTableBody">
+    {% for res in StudentResults %}
+    <tr class="result-row">
+        <td data-label="Exam Name">{{ res.course }} {{ res.semester }} Exam - {{ res.academic_year }}</td>
+        
+        <td data-label="Semester">{{ res.course }} Sem {{ res.semester }}</td>
+        
+        <td data-label="Published Date">{{ res.upload_date|date:"F d, Y" }}</td>
+        
+        <td class="action-cell">
+            {% if res.result_file %}
+                <a href="{{ res.result_file.url }}" download class="btn-result-download">Download PDF ↓</a>
+            {% else %}
+                <span style="color: gray; font-size: 12px;">Not Available</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4" style="text-align: center; color: #888; padding: 20px;">
+            📢 No examination results published at the moment.
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
             </table>
         </div>
     </div>

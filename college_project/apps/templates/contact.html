@@ -31,7 +31,7 @@
         <li><a href="{% url 'careers' %}">Careers</a></li>
         <li><a href="{% url 'contact' %}">Contact</a></li>
         <li><a href="{% url 'lms_login' %}" target="_blank">LMS Login</a></li>
-        <li><a href="{% url 'registration' %}" class="btn-admission">Admission</a></li>
+        <li><a href="{% url 'registration_page' %}" class="btn-admission">Admission</a></li>
     </ul>
 </nav>
 
@@ -46,7 +46,35 @@
     <section class="contact-container">
         <div class="contact-form-card">
             <h2>Send us a Message</h2>
-<form id="contactForm" action="#" method="POST">
+   <form id="contactForm" action="{% url 'contact_submit' %}" method="POST">
+    {% csrf_token %}
+ 
+
+    <div class="input-group">
+        <input type="text" id="userName" name="name" placeholder="Your Name" 
+               pattern="[A-Za-z\s]+" title="Enter Correct Name" required>
+        
+        <input type="email" id="userEmail" name="email" placeholder="Your Email" required>
+    </div>
+    
+    <input type="text" id="subject" name="subject" placeholder="Subject" class="full-input" required>
+    
+    <textarea id="message" name="message" placeholder="Compose Your Message" rows="6" class="full-input" required></textarea>
+    
+    <button type="submit" class="btn-send">Send Message</button>
+
+       
+    {% if messages %}
+        {% for message in messages %}
+            <div id="message_container" style="padding: 10px; margin-bottom: 15px; border-radius: 5px; text-align: center; font-weight: bold; 
+                        background-color: {% if message.tags == 'success' %}#d4edda{% else %}#f8d7da{% endif %}; 
+                        color: {% if message.tags == 'success' %}#155724{% else %}#721c24{% endif %};">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+</form>
+{% comment %} <form id="contactForm" action="#" method="POST">
     {% csrf_token %}
     <div class="input-group">
         <input type="text" id="userName" placeholder="Your Name" 
@@ -58,7 +86,7 @@
     <textarea id="message" placeholder="Compose Your Message" rows="6" class="full-input" required></textarea>
     
     <button type="submit" class="btn-send">Send Message</button>
-</form>
+</form> {% endcomment %}
         </div>
 
         <div class="contact-sidebar">

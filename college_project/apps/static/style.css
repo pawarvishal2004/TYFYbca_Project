@@ -67,6 +67,19 @@ body {
     box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
 }
 
+/* Add this to your main dashboard layout file */
+.content-area {
+    flex: 1;
+    min-width: 0; /* CRITICAL: This allows the content to shrink below its child's width */
+    width: 100%;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: hidden !important; /* Disables the side-scrolling that allows overflow */
+    display: block;
+}
+
 /* ====================== HAMBURGER / MOBILE MENU (Common) ====================== */
 
 .menu-toggle {
@@ -146,5 +159,20 @@ body {
 @media (max-width: 768px) {
     .container, .footer-container {
         padding: 0 5%;
+    }
+}
+
+
+
+@media screen and (max-width: 1024px) {
+    .table-responsive {
+        overflow: visible !important; 
+        display: block;
+        width: 100%;
+    }
+    
+    
+    body {
+        overflow-x: hidden;
     }
 }

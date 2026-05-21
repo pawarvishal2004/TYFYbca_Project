@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function() {
             
             alert(`✅ Application started for: ${jobTitle}\n\nWe will redirect you to the application form shortly.`);
             
-            // You can later replace this with actual form modal or redirection
+          
         });
     });
 

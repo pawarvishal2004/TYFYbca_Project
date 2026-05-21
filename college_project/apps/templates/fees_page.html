@@ -1,3 +1,5 @@
+
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -7,6 +9,7 @@
     <title>Fees Payment | Vikas Education</title>
     <link rel="stylesheet" href="{% static 'style.css' %}">
     <link rel="stylesheet" href="{% static 'fees_page.css' %}">
+    <link rel="icon" href="data:,">
 </head>
 <body>
 
@@ -14,7 +17,8 @@
     <div class="fees-container">
         <h2>Student Admission Form</h2>
 
-        <form id="admissionForm">
+        <form id="admissionForm"  action="{% url 'fees_page' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
             <div class="fees-layout">
                 
                 <div class="form-side">
@@ -22,13 +26,20 @@
                     <div id="sec-student" class="form-section">
                         <h4 class="form-header">Student Details</h4>
                         <div class="grid-2-col">
-                            <input type="text" id="studentName" placeholder="Enter Full Name of Student" class="admission-input" required>
-                            <input type="text" id="studentAddress" placeholder="Address (Only , . - allowed)" class="admission-input" required>
-                            <input type="text" id="studentMobile" placeholder="Enter Mobile No" maxlength="10" class="admission-input" required>
-                            <input type="text" id="parentMobile" placeholder="Parent's Mobile No" maxlength="10" class="admission-input" required>
-                            <input type="email" id="studentEmail" placeholder="Email ID" class="admission-input" required>
-                            <input type="text" id="aadharNo" placeholder="Enter Student Aadhaar Card No." maxlength="12" class="admission-input" required>
+                            <input type="text" name="name" id="studentName" placeholder="Enter Full Name of Student" class="admission-input" required>
+                            <input type="text" name="address" id="studentAddress" placeholder="Address (Only , . - allowed)" class="admission-input" required>
+                            <input type="text" name="mobile" id="studentMobile" placeholder="Enter Mobile No" maxlength="10" class="admission-input" required>
+                            <input type="text" name="parent_mobile" id="parentMobile" placeholder="Parent's Mobile No" maxlength="10" class="admission-input" required>
+                            <input type="email" name="email" id="studentEmail" placeholder="Use ur register Email" class="admission-input" required>
+                            <input type="text" name="aadhar_no" id="aadharNo" placeholder="Enter Student Aadhaar Card No." maxlength="12" class="admission-input" required>
                             
+    {%if messages %}
+        <div id="msg-container" style="background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endif %}
                             <div class="full-width-btn">
                                 <button type="button" id="btnSubmitStudent" class="btn-next" onclick="submitStudentDetails()">
                                     Submit Student Details
@@ -40,17 +51,20 @@
                     <div id="sec-docs" class="form-section section-disabled">
                         <h4 class="form-header">Document Details (Upload)</h4>
                         <div class="grid-2-col">
-                            <div><label>Photo:</label><input type="file" id="docPhoto" class="admission-input" required></div>
-                            <div><label>Signature:</label><input type="file" id="docSign" class="admission-input" required></div>
-                            <div><label>10th Marksheet:</label><input type="file" id="doc10" class="admission-input" required></div>
-                            <div><label>12th Marksheet:</label><input type="file" id="doc12" class="admission-input" required></div>
+                            <div><label>Photo:</label><input type="file" name="docPhoto" id="docPhoto" class="admission-input" required></div>
+                            <div><label>Signature:</label><input type="file" name="docSign" id="docSign" class="admission-input" required></div>
+                            <div><label>10th Marksheet:</label><input type="file" name="doc10" id="doc10" class="admission-input" required></div>
+                            <div><label>12th Marksheet:</label><input type="file" name="doc12" id="doc12" class="admission-input" required></div>
                             
                             <div class="full-width-btn">
                                 <div id="verificationTimer" style="display:none; text-align:center; margin-bottom:10px; color: #e67e22; font-weight: bold;">
-        Verification in progress... Please wait: <span id="timerClock">05:00</span>
+        Verification in progress... Please wait: <span id="timerClock">01:00</span>
     </div>
+     {% comment %} onclick="submitDocDetails()" {% endcomment %}
+     
+   
                                 <button type="button" id="btnVerifyDocs" class="btn-next" onclick="submitDocDetails()">
-                                    Verify Documents
+                                    submit Documents
                                 </button>
                             </div>
                         </div>
@@ -133,7 +147,9 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
 <script src="{% static 'js/script.js' %}"></script>
 <script src="{% static 'js/fees_page.js' %}"></script>
+
 </body>
 </html>
